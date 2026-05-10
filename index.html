@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Rebel Viva Guide</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <strong>Fresh Rebel Guide</strong>
+      <div><a href="#global">الأساس</a><a href="#index">index.html</a><a href="#menu">menu.html</a><a href="#food">food-details.html</a><a href="#offers">offers.html</a><a href="#cart">cart.html</a><a href="#reservation">reservation.html</a><a href="#contact">contact.html</a><a href="#login">login.html</a><a href="#signup">signup.html</a><a href="#about">about.html</a></div>
+      <button id="themeBtn" type="button">دارك</button>
+    </nav>
+    <section class="heroInner">
+      <p class="eyebrow">موقع مذاكرة للمناقشة</p>
+      <h1>شرح الموقع صفحة صفحة: JavaScript + CSS + تقول إيه للدكتورة</h1>
+      <p>ده مش موقع المطعم نفسه. ده موقع شرح للمشروع بتاعك. افتحه قبل المناقشة، ودوس على أي صفحة هتلاقي الوظيفة، الكلاسات، الجافا، والكود المهم بشرح بسيط.</p>
+      <div class="actions">
+        <input id="searchBox" type="search" placeholder="دور: cart، reservation، validation، dark mode..." />
+        <button id="printBtn" type="button">اطبع / PDF</button>
+      </div>
+    </section>
+  </header>
+  <main>
+    <section class="quick">
+      <h2>الخطة السريعة قبل المناقشة</h2>
+      <div class="quickGrid">
+        <article><b>1</b><span>احفظ إن الجافا كلها في <code>app.js</code> والستايل كله في <code>style.css</code>.</span></article>
+        <article><b>2</b><span>أهم 4 أجزاء: dark mode، cart، form validation، menu filter.</span></article>
+        <article><b>3</b><span>أي data attribute زي <code>data-form</code> أو <code>data-add</code> ده hook للجافا.</span></article>
+        <article><b>4</b><span>الكلاسات للستايل، و data attributes للوظيفة.</span></article>
+      </div>
+    </section>
+    <section class="legend">
+      <h2>مصطلحات تحفظها</h2>
+      <div class="terms">
+        <p><strong>localStorage:</strong> تخزين دائم في المتصفح. استخدمناه للكارت والثيم.</p>
+        <p><strong>sessionStorage:</strong> تخزين مؤقت لحد ما التاب تتقفل. استخدمناه لآخر صفحة وآخر فورم.</p>
+        <p><strong>cookies:</strong> تخزين بسيط للثيم وآخر فورم عشان نحقق شرط الكوكيز.</p>
+        <p><strong>custom validation:</strong> مراجعة البيانات بالجافا بدل validation الافتراضي.</p>
+        <p><strong>event delegation:</strong> حدث click واحد على document يلقط كل الأزرار حسب data attributes.</p>
+      </div>
+    </section>
+    <section class="cards">
+      
+    <article class="pagecard" id="global" data-search="الأساس المشترك في كل الصفحات كل الصفحات مربوطة بملف css واحد وملف javascript واحد. الجافا بتشتغل بذكاء: لو العنصر موجود في الصفحة تشغله، لو مش موجود تعمل return وتسيب الصفحة عادي. data-theme-btn data-menu-btn data-count side-nav / sidenav topbar / headerbar wrap / pagewrap لتحديد عرض المحتوى topbar / headerbar للهيدر side-nav / sidenav للقائمة الجانبية btn / actionbutton للأزرار body.night للدارك مود start settheme activenav sidemenu cartnumber clickwork">
+      <div class="cardtop">
+        <div>
+          <p class="tag">assets/js/app.js + assets/css/style.css</p>
+          <h2>الأساس المشترك في كل الصفحات</h2>
+        </div>
+        <a class="jump" href="#global">افتح القسم</a>
+      </div>
+      <p class="purpose">كل الصفحات مربوطة بملف CSS واحد وملف JavaScript واحد. الجافا بتشتغل بذكاء: لو العنصر موجود في الصفحة تشغله، لو مش موجود تعمل return وتسيب الصفحة عادي.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-theme-btn</span><span>data-menu-btn</span><span>data-count</span><span>side-nav / sidenav</span><span>topbar / headerbar</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>wrap / pagewrap لتحديد عرض المحتوى</li><li>topbar / headerbar للهيدر</li><li>side-nav / sidenav للقائمة الجانبية</li><li>btn / actionbutton للأزرار</li><li>body.night للدارك مود</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>start</span><span>setTheme</span><span>activeNav</span><span>sideMenu</span><span>cartNumber</span><span>clickWork</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>helpers</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>const $ = (one, place = document) =&gt; place.querySelector(one);
+const all = (many, place = document) =&gt; Array.from(place.querySelectorAll(many));
+
+function pageName() {
+  return location.pathname.split(&#x27;/&#x27;).pop() || &#x27;index.html&#x27;;
+}</code></pre></div><h4>theme</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function setTheme(mode) {
+  document.body.classList.toggle(&#x27;night&#x27;, mode === &#x27;night&#x27;);
+  localStorage.setItem(&#x27;freshTheme&#x27;, mode);
+  sessionStorage.setItem(&#x27;freshThemeChangedOn&#x27;, pageName());
+  makeCookie(&#x27;freshTheme&#x27;, mode);
+  all(&#x27;[data-theme-text]&#x27;).forEach(text =&gt; text.textContent = mode === &#x27;night&#x27; ? &#x27;Light&#x27; : &#x27;Night&#x27;);
+  all(&#x27;[data-theme-symbol]&#x27;).forEach(icon =&gt; icon.textContent = mode === &#x27;night&#x27; ? &#x27;☀️&#x27; : &#x27;🌙&#x27;);
+}</code></pre></div><h4>start</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function start() {
+  const savedTheme = localStorage.getItem(&#x27;freshTheme&#x27;) || takeCookie(&#x27;freshTheme&#x27;);
+  setTheme(savedTheme === &#x27;night&#x27; ? &#x27;night&#x27; : &#x27;day&#x27;);
+  sessionStorage.setItem(&#x27;freshLastPage&#x27;, pageName());
+  activeNav();
+  formStart();
+  cartNumber();
+  drawCart();
+  menuList();
+  offerClock();
+  document.addEventListener(&#x27;click&#x27;, clickWork);
+  document.addEventListener(&#x27;input&#x27;, e =&gt; {
+    if (e.target.matches(&#x27;[data-find]&#x27;)) menuList({ page: 1 });
+    checkInput(e.target);
+  });
+  document.addEventListener(&#x27;submit&#x27;, e =&gt; {
+    if (!e.target.matches(&#x27;[data-form]&#x27;)) return;
+    e.preventDefault();
+    sendForm(e.target);
+  });
+}</code></pre></div><h4>css_theme</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>body.night {
+  background: #101915;
+  color: #f7fff7;
+}
+
+body.night .box,
+body.night .panel,
+body.night .dish,
+body.night .offer-card {
+  background: #18251f;
+  border-color: rgba(255,255,255,.14);
+}
+
+body.night .food-img img,
+body.night .photo-frame img,
+body.night .hero-img img {
+  transform: none;
+  max-width: 100%;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>$ و all اختصارات بدل querySelector و querySelectorAll.</li><li>pageName بتجيب اسم الصفحة الحالية عشان نعرف نخزنها أو نعمل active link.</li><li>setTheme بتحط class night على body وتحفظ الاختيار في localStorage و cookie.</li><li>start هي نقطة البداية؛ بتشغل كل الدوال العامة بعد تحميل الصفحة.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>أقول إن عندي ملف JS واحد عام، وكل function بتتأكد الأول إن العنصر موجود. كده نفس الملف ينفع لكل الصفحات من غير أخطاء.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="index" data-search="index.html الصفحة الرئيسية بتعرض فكرة المطعم، الهيرو، أشهر المنتجات، وزراير add to cart. وظيفتها تخلي المستخدم يدخل المنيو أو يضيف منتجات بسرعة. data-add data-name data-price data-count data-toast hero و hero-in لتقسيم أول جزء big و stroke للعنوان الكبير boxes و box للكروت price للسعر hero-img و photo-frame للصور addtocart getcart savecart cartnumber toast clickwork">
+      <div class="cardtop">
+        <div>
+          <p class="tag">index.html</p>
+          <h2>index.html الصفحة الرئيسية</h2>
+        </div>
+        <a class="jump" href="#index">افتح القسم</a>
+      </div>
+      <p class="purpose">بتعرض فكرة المطعم، الهيرو، أشهر المنتجات، وزراير Add to Cart. وظيفتها تخلي المستخدم يدخل المنيو أو يضيف منتجات بسرعة.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-add</span><span>data-name</span><span>data-price</span><span>data-count</span><span>data-toast</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>hero و hero-in لتقسيم أول جزء</li><li>big و stroke للعنوان الكبير</li><li>boxes و box للكروت</li><li>price للسعر</li><li>hero-img و photo-frame للصور</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>addToCart</span><span>getCart</span><span>saveCart</span><span>cartNumber</span><span>toast</span><span>clickWork</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>html_add</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>&lt;button class=&quot;btn light&quot; data-add data-name=&quot;Bang Bang Chicken Bowl&quot; data-price=&quot;225&quot; type=&quot;button&quot;&gt;
+  Add to Cart
+&lt;/button&gt;</code></pre></div><h4>cart</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function getCart() {
+  return load(&#x27;freshShopCart&#x27;).map(item =&gt; ({
+    name: String(item.name || &#x27;&#x27;).trim(),
+    price: numberOnly(item.price),
+    qty: Math.max(1, parseInt(item.qty, 10) || 1)
+  })).filter(item =&gt; item.name &amp;&amp; item.price &gt; 0);
+}
+
+function addToCart(name, price) {
+  const items = getCart();
+  const old = items.find(item =&gt; item.name === name);
+  if (old) {
+    old.qty++;
+    old.price = numberOnly(price);
+  }
+  else {
+    items.push({ name: name, price: numberOnly(price), qty: 1 });
+  }
+  saveCart(items);
+  drawCart();
+  cartNumber();
+  toast(name + &#x27; added to your order.&#x27;);
+}</code></pre></div><h4>css_theme</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>body.night {
+  background: #101915;
+  color: #f7fff7;
+}
+
+body.night .box,
+body.night .panel,
+body.night .dish,
+body.night .offer-card {
+  background: #18251f;
+  border-color: rgba(255,255,255,.14);
+}
+
+body.night .food-img img,
+body.night .photo-frame img,
+body.night .hero-img img {
+  transform: none;
+  max-width: 100%;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>زرار المنتج عليه data-add عشان الجافا تعرف إنه زر إضافة.</li><li>data-name اسم المنتج و data-price سعره.</li><li>clickWork بيلقط الضغط ويشغل addToCart.</li><li>addToCart بيزود المنتج في localStorage ويحدّث رقم الكارت.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو اتسألت: الصفحة الرئيسية مش محتاجة جافا كتير، أهم حاجة فيها Add to Cart والدارك مود والعداد فوق.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="menu" data-search="menu.html صفحة المنيو دي أكبر صفحة تفاعلية: فيها بحث، فلترة بالكاتيجوري، pagination، وزراير add to cart لكل أكلة. data-menu data-food data-find data-category data-search data-page data-pages data-add bar لمنطقة البحث والفلاتر search لحقل البحث filters و filter-btn لأزرار التصنيف dish-list grid لشبكة المنتجات dish.hide لإخفاء المنتجات menulist clickwork addtocart cartnumber">
+      <div class="cardtop">
+        <div>
+          <p class="tag">menu.html</p>
+          <h2>menu.html صفحة المنيو</h2>
+        </div>
+        <a class="jump" href="#menu">افتح القسم</a>
+      </div>
+      <p class="purpose">دي أكبر صفحة تفاعلية: فيها بحث، فلترة بالكاتيجوري، pagination، وزراير Add to Cart لكل أكلة.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-menu</span><span>data-food</span><span>data-find</span><span>data-category</span><span>data-search</span><span>data-page</span><span>data-pages</span><span>data-add</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>bar لمنطقة البحث والفلاتر</li><li>search لحقل البحث</li><li>filters و filter-btn لأزرار التصنيف</li><li>dish-list grid لشبكة المنتجات</li><li>dish.hide لإخفاء المنتجات</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>menuList</span><span>clickWork</span><span>addToCart</span><span>cartNumber</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>html_menu</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>&lt;input data-find id=&quot;search&quot; placeholder=&quot;Try: chicken, falafel...&quot; /&gt;
+&lt;button class=&quot;filter-btn on&quot; data-category=&quot;All&quot;&gt;All&lt;/button&gt;
+&lt;article class=&quot;dish&quot; data-food data-category=&quot;Bowls&quot; data-search=&quot;bowls bang bang chicken bowl grilled chicken&quot;&gt;
+  &lt;button class=&quot;mini-btn&quot; data-add data-name=&quot;Bang Bang Chicken Bowl&quot; data-price=&quot;225&quot;&gt;Add to Cart&lt;/button&gt;
+&lt;/article&gt;</code></pre></div><h4>menu</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function menuList(next = {}) {
+  const list = $(&#x27;[data-menu]&#x27;);
+  if (!list) return;
+  list.state = Object.assign(list.state || { cat: &#x27;All&#x27;, page: 1 }, next);
+  const state = list.state;
+  const search = ($(&#x27;[data-find]&#x27;)?.value || &#x27;&#x27;).toLowerCase();
+  const cards = all(&#x27;[data-food]&#x27;, list);
+  const shown = cards.filter(card =&gt; {
+    const sameType = state.cat === &#x27;All&#x27; || card.dataset.category === state.cat;
+    const sameText = (card.dataset.search || &#x27;&#x27;).toLowerCase().includes(search);
+    return sameType &amp;&amp; sameText;
+  });
+  const max = Math.max(1, Math.ceil(shown.length / 6));
+  state.page = Math.min(state.page, max);
+  cards.forEach(card =&gt; card.classList.add(&#x27;hide&#x27;));
+  shown.slice((state.page - 1) * 6, state.page * 6).forEach(card =&gt; card.classList.remove(&#x27;hide&#x27;));
+}</code></pre></div><h4>css_menu</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>.dish-list.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dish {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.dish.hide {
+  display: none;
+}
+
+.filter-btn.on {
+  background: var(--ink);
+  color: #fff;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>data-menu هو الكونتينر اللي فيه كروت الأكل.</li><li>data-food موجود على كل كارت عشان الجافا تجمع الكروت.</li><li>data-category بتحدد نوع الأكلة.</li><li>data-search النص اللي البحث بيدور جواه.</li><li>menuList بتفلتر الكروت وتخفي اللي مش مناسب بـ class hide.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو سألتك البحث شغال إزاي: الجافا بتاخد قيمة input، تقارنها مع data-search، وتظهر الكروت المطابقة فقط.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="food" data-search="food-details.html تفاصيل أكلة بتشرح أكلة معينة. فيها صورة كبيرة، image map على الصورة، تفاصيل المكونات، وزرار order this dish يضيف الأكلة للكارت. usemap map area data-add data-name data-price split لتقسيم الصورة والمعلومات food-img و photo-frame لتنسيق الصورة box لكارت التفاصيل sale-line لعرض السعر القديم والجديد ing لقائمة المكونات addtocart clickwork cartnumber toast">
+      <div class="cardtop">
+        <div>
+          <p class="tag">food-details.html</p>
+          <h2>food-details.html تفاصيل أكلة</h2>
+        </div>
+        <a class="jump" href="#food">افتح القسم</a>
+      </div>
+      <p class="purpose">بتشرح أكلة معينة. فيها صورة كبيرة، image map على الصورة، تفاصيل المكونات، وزرار Order This Dish يضيف الأكلة للكارت.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>usemap</span><span>map area</span><span>data-add</span><span>data-name</span><span>data-price</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>split لتقسيم الصورة والمعلومات</li><li>food-img و photo-frame لتنسيق الصورة</li><li>box لكارت التفاصيل</li><li>sale-line لعرض السعر القديم والجديد</li><li>ing لقائمة المكونات</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>addToCart</span><span>clickWork</span><span>cartNumber</span><span>toast</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>html_add</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>&lt;button class=&quot;btn light&quot; data-add data-name=&quot;Bang Bang Chicken Bowl&quot; data-price=&quot;225&quot; type=&quot;button&quot;&gt;
+  Add to Cart
+&lt;/button&gt;</code></pre></div><h4>cart</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function getCart() {
+  return load(&#x27;freshShopCart&#x27;).map(item =&gt; ({
+    name: String(item.name || &#x27;&#x27;).trim(),
+    price: numberOnly(item.price),
+    qty: Math.max(1, parseInt(item.qty, 10) || 1)
+  })).filter(item =&gt; item.name &amp;&amp; item.price &gt; 0);
+}
+
+function addToCart(name, price) {
+  const items = getCart();
+  const old = items.find(item =&gt; item.name === name);
+  if (old) {
+    old.qty++;
+    old.price = numberOnly(price);
+  }
+  else {
+    items.push({ name: name, price: numberOnly(price), qty: 1 });
+  }
+  saveCart(items);
+  drawCart();
+  cartNumber();
+  toast(name + &#x27; added to your order.&#x27;);
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>الصورة عليها usemap عشان تعمل مناطق قابلة للضغط داخل الصورة.</li><li>زر Order This Dish عليه نفس data-add المستخدم في المنيو.</li><li>الجافا مش محتاجة function جديدة للصفحة دي، بتستخدم نفس addToCart العام.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>أقول إن الصفحة دي استخدمت reusable JS؛ نفس كود إضافة الكارت بدل ما أكرر كود جديد.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="offers" data-search="offers.html صفحة العروض بتعرض عروض الأكل. فيها فلتر للعروض حسب النوع، وعدّاد وقت countdown، وزراير إضافة للكارت. data-filter data-deal data-clock data-seconds data-add offers-grid لشبكة العروض offer-card لكارت العرض sale-line للسعر القديم والجديد countdown لشكل العداد offer-card.hide لإخفاء العروض offerclock clickwork addtocart">
+      <div class="cardtop">
+        <div>
+          <p class="tag">offers.html</p>
+          <h2>offers.html صفحة العروض</h2>
+        </div>
+        <a class="jump" href="#offers">افتح القسم</a>
+      </div>
+      <p class="purpose">بتعرض عروض الأكل. فيها فلتر للعروض حسب النوع، وعدّاد وقت countdown، وزراير إضافة للكارت.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-filter</span><span>data-deal</span><span>data-clock</span><span>data-seconds</span><span>data-add</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>offers-grid لشبكة العروض</li><li>offer-card لكارت العرض</li><li>sale-line للسعر القديم والجديد</li><li>countdown لشكل العداد</li><li>offer-card.hide لإخفاء العروض</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>offerClock</span><span>clickWork</span><span>addToCart</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>offers</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function offerClock() {
+  const clock = $(&#x27;[data-clock]&#x27;);
+  if (!clock) return;
+  let sec = Number(clock.dataset.seconds || 7200);
+  setInterval(() =&gt; {
+    const h = String(Math.floor(sec / 3600)).padStart(2, &#x27;0&#x27;);
+    const m = String(Math.floor(sec % 3600 / 60)).padStart(2, &#x27;0&#x27;);
+    const s = String(sec % 60).padStart(2, &#x27;0&#x27;);
+    clock.textContent = h + &#x27;:&#x27; + m + &#x27;:&#x27; + s + &#x27; left&#x27;;
+    sec = Math.max(0, sec - 1);
+  }, 1000);
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>data-clock هو المكان اللي بيتكتب فيه الوقت.</li><li>data-seconds عدد الثواني اللي هيبدأ منه العداد.</li><li>setInterval بتشتغل كل ثانية وتحدث النص.</li><li>فلتر العروض بيخفي الكروت اللي data-deal بتاعها مش مساوي للفلتر.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو سألتك العداد: استخدمت setInterval، حسبت ساعات ودقايق وثواني، وكتبت الناتج داخل العنصر.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="cart" data-search="cart.html صفحة الكارت والـ checkout بتعرض المنتجات اللي المستخدم أضافها. فيها جدول، أزرار زيادة ونقصان وحذف، clear cart، وcheckout بسيط يظهر الحساب تحت الزر. data-items cart-row-template data-line-name data-line-price data-line-qty data-line-sum data-plus data-minus data-remove data-checkout data-bill data-receipt table-box للجدول cart-table لتنسيق الجدول qty لأزرار الكمية cart-actions للأزرار تحت الجدول bill و bill.show للحساب getcart drawcart changecart deletecart receipt rowline egp">
+      <div class="cardtop">
+        <div>
+          <p class="tag">cart.html</p>
+          <h2>cart.html صفحة الكارت والـ Checkout</h2>
+        </div>
+        <a class="jump" href="#cart">افتح القسم</a>
+      </div>
+      <p class="purpose">بتعرض المنتجات اللي المستخدم أضافها. فيها جدول، أزرار زيادة ونقصان وحذف، Clear Cart، وCheckout بسيط يظهر الحساب تحت الزر.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-items</span><span>cart-row-template</span><span>data-line-name</span><span>data-line-price</span><span>data-line-qty</span><span>data-line-sum</span><span>data-plus</span><span>data-minus</span><span>data-remove</span><span>data-checkout</span><span>data-bill</span><span>data-receipt</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>table-box للجدول</li><li>cart-table لتنسيق الجدول</li><li>qty لأزرار الكمية</li><li>cart-actions للأزرار تحت الجدول</li><li>bill و bill.show للحساب</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>getCart</span><span>drawCart</span><span>changeCart</span><span>deleteCart</span><span>receipt</span><span>rowLine</span><span>egp</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>html_cart</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>&lt;button class=&quot;btn&quot; data-checkout type=&quot;button&quot;&gt;Checkout&lt;/button&gt;
+&lt;div class=&quot;bill&quot; data-bill&gt;
+  &lt;h2&gt;Your Bill&lt;/h2&gt;
+  &lt;div class=&quot;bill-list&quot; data-receipt&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div><h4>cart_draw</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function drawCart() {
+  const body = $(&#x27;[data-items]&#x27;);
+  const temp = $(&#x27;#cart-row-template&#x27;);
+  if (!body || !temp) return;
+  const items = getCart();
+  const total = items.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+  const empty = $(&#x27;[data-empty]&#x27;);
+  const totalBox = $(&#x27;[data-cart-total]&#x27;);
+  if (empty) empty.classList.toggle(&#x27;show&#x27;, !items.length);
+  if (totalBox) totalBox.textContent = egp(total);
+  const checkout = $(&#x27;[data-checkout]&#x27;);
+  if (checkout) checkout.disabled = !items.length;
+  body.replaceChildren(...items.map((item, index) =&gt; {
+    const row = temp.content.firstElementChild.cloneNode(true);
+    $(&#x27;[data-line-name]&#x27;, row).textContent = item.name;
+    $(&#x27;[data-line-price]&#x27;, row).textContent = egp(item.price);
+    $(&#x27;[data-line-qty]&#x27;, row).textContent = item.qty;
+    $(&#x27;[data-line-sum]&#x27;, row).textContent = egp(item.price * item.qty);
+    $(&#x27;[data-minus]&#x27;, row).dataset.minus = index;
+    $(&#x27;[data-plus]&#x27;, row).dataset.plus = index;
+    $(&#x27;[data-remove]&#x27;, row).dataset.remove = index;
+    return row;
+  }));
+}</code></pre></div><h4>receipt</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function receipt() {
+  const items = getCart();
+  const bill = $(&#x27;[data-bill]&#x27;);
+  const box = $(&#x27;[data-receipt]&#x27;);
+  if (!items.length) {
+    toast(&#x27;Your cart is empty.&#x27;);
+    hideBill();
+    return;
+  }
+  if (!bill || !box) return;
+  const total = items.reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+  const lines = items.map(item =&gt; rowLine(&#x27;bill-line&#x27;, item.name + &#x27; x &#x27; + item.qty, egp(item.price * item.qty)));
+  lines.push(rowLine(&#x27;bill-total&#x27;, &#x27;Total&#x27;, egp(total)));
+  box.replaceChildren(...lines);
+  bill.classList.add(&#x27;show&#x27;);
+}</code></pre></div><h4>css_cart</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>.table-box {
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bill {
+  display: none;
+  margin-top: 18px;
+  border-radius: 24px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.bill.show {
+  display: block;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>getCart بيقرأ المنتجات من localStorage.</li><li>drawCart بيمسح الجدول ويرسمه من جديد حسب البيانات الحالية.</li><li>template بيستخدم عشان يعمل row جديد لكل منتج.</li><li>Checkout بيشغل receipt فقط، والـ receipt بتعرض الحساب تحت الزر.</li><li>bill.show بتخلي الحساب يظهر بعد ما كان display none.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو اتسألت ليه localStorage: عشان الكارت يفضل موجود حتى لو فتحت صفحة تانية أو قفلت المتصفح ورجعت.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="reservation" data-search="reservation.html صفحة الحجز صفحة الحجز فيها فورم بسيط: الاسم، عدد الأشخاص، الموبايل، التاريخ، والوقت. الجافا بتراجع البيانات وتمنع التاريخ القديم. data-form data-required data-type=&quot;phone&quot; data-min data-date data-message data-success formpanel لكارت الفورم fieldbox لكل input widefield للحقل العريض errorline لرسالة الخطأ fieldbox.bad لإظهار الخطأ formstart checkinput sendform">
+      <div class="cardtop">
+        <div>
+          <p class="tag">reservation.html</p>
+          <h2>reservation.html صفحة الحجز</h2>
+        </div>
+        <a class="jump" href="#reservation">افتح القسم</a>
+      </div>
+      <p class="purpose">صفحة الحجز فيها فورم بسيط: الاسم، عدد الأشخاص، الموبايل، التاريخ، والوقت. الجافا بتراجع البيانات وتمنع التاريخ القديم.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-form</span><span>data-required</span><span>data-type=&quot;phone&quot;</span><span>data-min</span><span>data-date</span><span>data-message</span><span>data-success</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>formpanel لكارت الفورم</li><li>fieldbox لكل input</li><li>widefield للحقل العريض</li><li>errorline لرسالة الخطأ</li><li>fieldbox.bad لإظهار الخطأ</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>formStart</span><span>checkInput</span><span>sendForm</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>html_reservation</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>&lt;form class=&quot;formpanel&quot; data-form data-success=&quot;Table reserved successfully.&quot; novalidate&gt;
+  &lt;div class=&quot;fieldbox widefield&quot;&gt;
+    &lt;label for=&quot;guest&quot;&gt;Full Name&lt;/label&gt;
+    &lt;input id=&quot;guest&quot; data-required=&quot;true&quot; /&gt;
+    &lt;span class=&quot;errorline&quot;&gt;Name is required.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;fieldbox&quot;&gt;
+    &lt;label for=&quot;people&quot;&gt;People&lt;/label&gt;
+    &lt;input id=&quot;people&quot; type=&quot;number&quot; data-required=&quot;true&quot; data-min=&quot;1&quot; /&gt;
+    &lt;span class=&quot;errorline&quot;&gt;Choose at least 1 person.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;fieldbox&quot;&gt;
+    &lt;label for=&quot;date&quot;&gt;Date&lt;/label&gt;
+    &lt;input id=&quot;date&quot; type=&quot;date&quot; data-required=&quot;true&quot; data-date /&gt;
+    &lt;span class=&quot;errorline&quot;&gt;Old dates are not allowed.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre></div><h4>forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function checkInput(input) {
+  if (!input.matches(&#x27;input, textarea, select&#x27;)) return true;
+  const value = input.value.trim();
+  let good = true;
+  if (input.dataset.required === &#x27;true&#x27; &amp;&amp; !value) good = false;
+  if (input.dataset.type === &#x27;email&#x27; &amp;&amp; value &amp;&amp; !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) good = false;
+  if (input.dataset.type === &#x27;phone&#x27; &amp;&amp; value &amp;&amp; !/^[0-9+\-\s]{8,}$/.test(value)) good = false;
+  if (input.dataset.match) {
+    const other = $(input.dataset.match);
+    good = good &amp;&amp; other &amp;&amp; value === other.value.trim();
+  }
+  if (input.dataset.min &amp;&amp; Number(value) &lt; Number(input.dataset.min)) good = false;
+  if (input.dataset.date !== undefined &amp;&amp; value &amp;&amp; value &lt; input.min) good = false;
+  const box = input.closest(&#x27;.input-box, .fieldbox&#x27;);
+  if (box) box.classList.toggle(&#x27;bad&#x27;, !good);
+  return good;
+}</code></pre></div><h4>send_form</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function sendForm(form) {
+  const good = all(&#x27;input, textarea, select&#x27;, form).map(checkInput).every(Boolean);
+  if (!good) return;
+  const records = load(&#x27;freshFormRecords&#x27;);
+  records.push({ page: pageName(), time: new Date().toLocaleString() });
+  store(&#x27;freshFormRecords&#x27;, records.slice(-20));
+  sessionStorage.setItem(&#x27;freshLastSubmittedForm&#x27;, pageName());
+  makeCookie(&#x27;freshLastFormPage&#x27;, pageName());
+  const message = $(&#x27;[data-message]&#x27;, form.parentElement) || $(&#x27;[data-message]&#x27;);
+  if (message) {
+    message.textContent = form.dataset.success || &#x27;Done successfully.&#x27;;
+    message.classList.add(&#x27;show&#x27;);
+  }
+  form.reset();
+}</code></pre></div><h4>css_forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>.form-box, .formpanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.input-box, .fieldbox {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input-box.bad input, .fieldbox.bad input {
+  border-color: #ef4444;
+}
+
+.err, .errorline {
+  display: none;
+  color: #ef4444;
+}
+
+.input-box.bad .err, .fieldbox.bad .errorline {
+  display: block;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>data-form بيقول للجافا إن ده فورم محتاج validation.</li><li>novalidate بيقفل validation الافتراضي بتاع المتصفح.</li><li>data-required لازم الحقل ميبقاش فاضي.</li><li>data-min بتتأكد إن عدد الأشخاص مش أقل من 1.</li><li>data-date بتقارن التاريخ المختار مع min تاريخ النهارده.</li><li>لو فيه خطأ الجافا تضيف class bad على fieldbox فتظهر errorline.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>دي أهم صفحة تحفظها: أنا عامل custom validation بنفسي عن طريق data attributes، ومش معتمد على HTML5 validation.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="contact" data-search="contact.html صفحة التواصل صفحة تواصل فيها فورم رسالة وiframe للخريطة. الجافا بتراجع الاسم والإيميل والموبايل والرسالة، وبعد النجاح تظهر رسالة. data-form data-required data-type=&quot;email&quot; data-type=&quot;phone&quot; data-message iframe form-box للفورم input-box للحقول err لرسائل الخطأ map-box و map-frame للخريطة call للمعلومات الجانبية checkinput sendform">
+      <div class="cardtop">
+        <div>
+          <p class="tag">contact.html</p>
+          <h2>contact.html صفحة التواصل</h2>
+        </div>
+        <a class="jump" href="#contact">افتح القسم</a>
+      </div>
+      <p class="purpose">صفحة تواصل فيها فورم رسالة وiframe للخريطة. الجافا بتراجع الاسم والإيميل والموبايل والرسالة، وبعد النجاح تظهر رسالة.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-form</span><span>data-required</span><span>data-type=&quot;email&quot;</span><span>data-type=&quot;phone&quot;</span><span>data-message</span><span>iframe</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>form-box للفورم</li><li>input-box للحقول</li><li>err لرسائل الخطأ</li><li>map-box و map-frame للخريطة</li><li>call للمعلومات الجانبية</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>checkInput</span><span>sendForm</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function checkInput(input) {
+  if (!input.matches(&#x27;input, textarea, select&#x27;)) return true;
+  const value = input.value.trim();
+  let good = true;
+  if (input.dataset.required === &#x27;true&#x27; &amp;&amp; !value) good = false;
+  if (input.dataset.type === &#x27;email&#x27; &amp;&amp; value &amp;&amp; !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) good = false;
+  if (input.dataset.type === &#x27;phone&#x27; &amp;&amp; value &amp;&amp; !/^[0-9+\-\s]{8,}$/.test(value)) good = false;
+  if (input.dataset.match) {
+    const other = $(input.dataset.match);
+    good = good &amp;&amp; other &amp;&amp; value === other.value.trim();
+  }
+  if (input.dataset.min &amp;&amp; Number(value) &lt; Number(input.dataset.min)) good = false;
+  if (input.dataset.date !== undefined &amp;&amp; value &amp;&amp; value &lt; input.min) good = false;
+  const box = input.closest(&#x27;.input-box, .fieldbox&#x27;);
+  if (box) box.classList.toggle(&#x27;bad&#x27;, !good);
+  return good;
+}</code></pre></div><h4>send_form</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function sendForm(form) {
+  const good = all(&#x27;input, textarea, select&#x27;, form).map(checkInput).every(Boolean);
+  if (!good) return;
+  const records = load(&#x27;freshFormRecords&#x27;);
+  records.push({ page: pageName(), time: new Date().toLocaleString() });
+  store(&#x27;freshFormRecords&#x27;, records.slice(-20));
+  sessionStorage.setItem(&#x27;freshLastSubmittedForm&#x27;, pageName());
+  makeCookie(&#x27;freshLastFormPage&#x27;, pageName());
+  const message = $(&#x27;[data-message]&#x27;, form.parentElement) || $(&#x27;[data-message]&#x27;);
+  if (message) {
+    message.textContent = form.dataset.success || &#x27;Done successfully.&#x27;;
+    message.classList.add(&#x27;show&#x27;);
+  }
+  form.reset();
+}</code></pre></div><h4>css_forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>.form-box, .formpanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.input-box, .fieldbox {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input-box.bad input, .fieldbox.bad input {
+  border-color: #ef4444;
+}
+
+.err, .errorline {
+  display: none;
+  color: #ef4444;
+}
+
+.input-box.bad .err, .fieldbox.bad .errorline {
+  display: block;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>نفس نظام validation العام مستخدم هنا.</li><li>الإيميل بيتراجع بـ regular expression.</li><li>الموبايل بيتراجع إن شكله أرقام ورموز مسموحة.</li><li>بعد النجاح sendForm بتعرض message وتعمل reset للفورم.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو سألتك iframe: استخدمته لعرض خريطة داخل الصفحة بدون ما أطلع المستخدم برا الموقع.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="login" data-search="login.html صفحة الدخول صفحة login فيها email و password. الجافا بتتأكد إن الإيميل صحيح والباسورد مش فاضي، وبعد النجاح تظهر رسالة. data-form data-type=&quot;email&quot; data-required data-message data-success formpanel للفورم fieldbox للحقول errorline للخطأ actionbutton للزر formnotice لرسالة النجاح checkinput sendform">
+      <div class="cardtop">
+        <div>
+          <p class="tag">login.html</p>
+          <h2>login.html صفحة الدخول</h2>
+        </div>
+        <a class="jump" href="#login">افتح القسم</a>
+      </div>
+      <p class="purpose">صفحة Login فيها email و password. الجافا بتتأكد إن الإيميل صحيح والباسورد مش فاضي، وبعد النجاح تظهر رسالة.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-form</span><span>data-type=&quot;email&quot;</span><span>data-required</span><span>data-message</span><span>data-success</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>formpanel للفورم</li><li>fieldbox للحقول</li><li>errorline للخطأ</li><li>actionbutton للزر</li><li>formnotice لرسالة النجاح</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>checkInput</span><span>sendForm</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function checkInput(input) {
+  if (!input.matches(&#x27;input, textarea, select&#x27;)) return true;
+  const value = input.value.trim();
+  let good = true;
+  if (input.dataset.required === &#x27;true&#x27; &amp;&amp; !value) good = false;
+  if (input.dataset.type === &#x27;email&#x27; &amp;&amp; value &amp;&amp; !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) good = false;
+  if (input.dataset.type === &#x27;phone&#x27; &amp;&amp; value &amp;&amp; !/^[0-9+\-\s]{8,}$/.test(value)) good = false;
+  if (input.dataset.match) {
+    const other = $(input.dataset.match);
+    good = good &amp;&amp; other &amp;&amp; value === other.value.trim();
+  }
+  if (input.dataset.min &amp;&amp; Number(value) &lt; Number(input.dataset.min)) good = false;
+  if (input.dataset.date !== undefined &amp;&amp; value &amp;&amp; value &lt; input.min) good = false;
+  const box = input.closest(&#x27;.input-box, .fieldbox&#x27;);
+  if (box) box.classList.toggle(&#x27;bad&#x27;, !good);
+  return good;
+}</code></pre></div><h4>send_form</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function sendForm(form) {
+  const good = all(&#x27;input, textarea, select&#x27;, form).map(checkInput).every(Boolean);
+  if (!good) return;
+  const records = load(&#x27;freshFormRecords&#x27;);
+  records.push({ page: pageName(), time: new Date().toLocaleString() });
+  store(&#x27;freshFormRecords&#x27;, records.slice(-20));
+  sessionStorage.setItem(&#x27;freshLastSubmittedForm&#x27;, pageName());
+  makeCookie(&#x27;freshLastFormPage&#x27;, pageName());
+  const message = $(&#x27;[data-message]&#x27;, form.parentElement) || $(&#x27;[data-message]&#x27;);
+  if (message) {
+    message.textContent = form.dataset.success || &#x27;Done successfully.&#x27;;
+    message.classList.add(&#x27;show&#x27;);
+  }
+  form.reset();
+}</code></pre></div><h4>css_forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>.form-box, .formpanel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.input-box, .fieldbox {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input-box.bad input, .fieldbox.bad input {
+  border-color: #ef4444;
+}
+
+.err, .errorline {
+  display: none;
+  color: #ef4444;
+}
+
+.input-box.bad .err, .fieldbox.bad .errorline {
+  display: block;
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>الصفحة مش محتاجة login حقيقي لأن مفيش backend.</li><li>الجافا هنا هدفها validation فقط.</li><li>لو email غلط fieldbox تاخد class bad.</li><li>لو البيانات سليمة تظهر رسالة Logged in successfully.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>أقول إن اللوجين frontend validation فقط، مش authentication حقيقي، لأن المشروع HTML/CSS/JS بدون backend.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="signup" data-search="signup.html صفحة إنشاء الحساب فيها بيانات أكتر من اللوجين: الاسم، الموبايل، الإيميل، الباسورد، تأكيد الباسورد، والاختيار المفضل. data-form data-required data-type=&quot;phone&quot; data-type=&quot;email&quot; data-match #password form-box input-box wide err msg checkinput sendform">
+      <div class="cardtop">
+        <div>
+          <p class="tag">signup.html</p>
+          <h2>signup.html صفحة إنشاء الحساب</h2>
+        </div>
+        <a class="jump" href="#signup">افتح القسم</a>
+      </div>
+      <p class="purpose">فيها بيانات أكتر من اللوجين: الاسم، الموبايل، الإيميل، الباسورد، تأكيد الباسورد، والاختيار المفضل.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-form</span><span>data-required</span><span>data-type=&quot;phone&quot;</span><span>data-type=&quot;email&quot;</span><span>data-match</span><span>#password</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>form-box</li><li>input-box</li><li>wide</li><li>err</li><li>msg</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>checkInput</span><span>sendForm</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>forms</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function checkInput(input) {
+  if (!input.matches(&#x27;input, textarea, select&#x27;)) return true;
+  const value = input.value.trim();
+  let good = true;
+  if (input.dataset.required === &#x27;true&#x27; &amp;&amp; !value) good = false;
+  if (input.dataset.type === &#x27;email&#x27; &amp;&amp; value &amp;&amp; !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) good = false;
+  if (input.dataset.type === &#x27;phone&#x27; &amp;&amp; value &amp;&amp; !/^[0-9+\-\s]{8,}$/.test(value)) good = false;
+  if (input.dataset.match) {
+    const other = $(input.dataset.match);
+    good = good &amp;&amp; other &amp;&amp; value === other.value.trim();
+  }
+  if (input.dataset.min &amp;&amp; Number(value) &lt; Number(input.dataset.min)) good = false;
+  if (input.dataset.date !== undefined &amp;&amp; value &amp;&amp; value &lt; input.min) good = false;
+  const box = input.closest(&#x27;.input-box, .fieldbox&#x27;);
+  if (box) box.classList.toggle(&#x27;bad&#x27;, !good);
+  return good;
+}</code></pre></div><h4>send_form</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function sendForm(form) {
+  const good = all(&#x27;input, textarea, select&#x27;, form).map(checkInput).every(Boolean);
+  if (!good) return;
+  const records = load(&#x27;freshFormRecords&#x27;);
+  records.push({ page: pageName(), time: new Date().toLocaleString() });
+  store(&#x27;freshFormRecords&#x27;, records.slice(-20));
+  sessionStorage.setItem(&#x27;freshLastSubmittedForm&#x27;, pageName());
+  makeCookie(&#x27;freshLastFormPage&#x27;, pageName());
+  const message = $(&#x27;[data-message]&#x27;, form.parentElement) || $(&#x27;[data-message]&#x27;);
+  if (message) {
+    message.textContent = form.dataset.success || &#x27;Done successfully.&#x27;;
+    message.classList.add(&#x27;show&#x27;);
+  }
+  form.reset();
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>data-match بتخلي confirm password يتقارن بحقل password.</li><li>لو القيمتين مش زي بعض good تبقى false.</li><li>نفس checkInput بتتعامل مع input و textarea و select.</li><li>sendForm بتحفظ سجل بسيط في localStorage مش بيانات المستخدم نفسها.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>لو سألتك confirm password: استخدمت data-match عشان أحدد الحقل اللي لازم يطابقه.</p>
+      </section>
+    </article>
+    
+    <article class="pagecard" id="about" data-search="about.html صفحة about صفحة تعريف بالفريق. جافا قليلة جدًا: دارك مود، قائمة جانبية، active nav، وعداد الكارت في الهيدر. data-theme-btn data-menu-btn data-count team-about للصفحة about-clean-head للهيدر team-grid لشبكة أعضاء الفريق team-card لكروت الأعضاء team-subtitle للنص الفرعي settheme sidemenu activenav cartnumber">
+      <div class="cardtop">
+        <div>
+          <p class="tag">about.html</p>
+          <h2>about.html صفحة About</h2>
+        </div>
+        <a class="jump" href="#about">افتح القسم</a>
+      </div>
+      <p class="purpose">صفحة تعريف بالفريق. جافا قليلة جدًا: دارك مود، قائمة جانبية، active nav، وعداد الكارت في الهيدر.</p>
+      <div class="miniGrid">
+        <section>
+          <h3>HTML hooks المستخدمة</h3>
+          <div class="pills"><span>data-theme-btn</span><span>data-menu-btn</span><span>data-count</span></div>
+        </section>
+        <section>
+          <h3>CSS المهم في الصفحة</h3>
+          <ul><li>team-about للصفحة</li><li>about-clean-head للهيدر</li><li>team-grid لشبكة أعضاء الفريق</li><li>team-card لكروت الأعضاء</li><li>team-subtitle للنص الفرعي</li></ul>
+        </section>
+        <section>
+          <h3>JavaScript اللي شغال هنا</h3>
+          <div class="pills js"><span>setTheme</span><span>sideMenu</span><span>activeNav</span><span>cartNumber</span></div>
+        </section>
+      </div>
+      <details open>
+        <summary>الكود المستخدم وشرحه</summary>
+        <h4>theme</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function setTheme(mode) {
+  document.body.classList.toggle(&#x27;night&#x27;, mode === &#x27;night&#x27;);
+  localStorage.setItem(&#x27;freshTheme&#x27;, mode);
+  sessionStorage.setItem(&#x27;freshThemeChangedOn&#x27;, pageName());
+  makeCookie(&#x27;freshTheme&#x27;, mode);
+  all(&#x27;[data-theme-text]&#x27;).forEach(text =&gt; text.textContent = mode === &#x27;night&#x27; ? &#x27;Light&#x27; : &#x27;Night&#x27;);
+  all(&#x27;[data-theme-symbol]&#x27;).forEach(icon =&gt; icon.textContent = mode === &#x27;night&#x27; ? &#x27;☀️&#x27; : &#x27;🌙&#x27;);
+}</code></pre></div><h4>start</h4><div class="codebox" dir="ltr"><button class="copy" data-copy>Copy</button><pre><code>function start() {
+  const savedTheme = localStorage.getItem(&#x27;freshTheme&#x27;) || takeCookie(&#x27;freshTheme&#x27;);
+  setTheme(savedTheme === &#x27;night&#x27; ? &#x27;night&#x27; : &#x27;day&#x27;);
+  sessionStorage.setItem(&#x27;freshLastPage&#x27;, pageName());
+  activeNav();
+  formStart();
+  cartNumber();
+  drawCart();
+  menuList();
+  offerClock();
+  document.addEventListener(&#x27;click&#x27;, clickWork);
+  document.addEventListener(&#x27;input&#x27;, e =&gt; {
+    if (e.target.matches(&#x27;[data-find]&#x27;)) menuList({ page: 1 });
+    checkInput(e.target);
+  });
+  document.addEventListener(&#x27;submit&#x27;, e =&gt; {
+    if (!e.target.matches(&#x27;[data-form]&#x27;)) return;
+    e.preventDefault();
+    sendForm(e.target);
+  });
+}</code></pre></div>
+      </details>
+      <section class="explain">
+        <h3>شرح سريع سطر بسطر / فكرة بفكرة</h3>
+        <ol><li>الصفحة static تقريبًا.</li><li>الـ CSS عامل grid لعرض أعضاء الفريق.</li><li>الجافا المشتركة بس اللي شغالة: الدارك مود والمينيو والعداد.</li></ol>
+      </section>
+      <section class="exam">
+        <h3>إجابة جاهزة في المناقشة</h3>
+        <p>أقول إن مش كل صفحة لازم يبقى فيها JS خاص؛ about صفحة عرض فقط وتستخدم الجافا العامة.</p>
+      </section>
+    </article>
+    
+    </section>
+  </main>
+  <footer>
+    <p>ذاكر من الأقسام: reservation ثم cart ثم menu ثم global dark mode. دول أهم الأسئلة.</p>
+  </footer>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
